@@ -10,7 +10,7 @@
 
 **Unlock full 5G wire-speed gigabit performance, native 464XLAT IPv4/IPv6 translation, and 160MHz Wi-Fi 6 on your OpenWrt-flashed Jio AirFiber hardware.**
 
-[Why I Built This](#-why-i-built-this-a-note-from-the-author) • [Quick Start](#-quick-start-1-line-installer) • [Core Innovations](#-core-innovations) • [Performance Matrix](#-performance-matrix) • [Architecture](#-how-5g-odu-bridging-works) • [Hardware Docs](docs/HARDWARE_REFERENCE_MT7986.md)
+[Why I Built This](#-why-i-built-this-a-note-from-the-author) • [Quick Start](#-quick-start-1-line-installer) • [Core Innovations](#-core-innovations) • [Performance Matrix](#-performance-matrix) • [Architecture](#-how-5g-odu-bridging-works) • [Dashboard (Optional)](#-optional-router-dashboard-jiospidown) • [Hardware Docs](docs/HARDWARE_REFERENCE_MT7986.md)
 
 </div>
 
@@ -20,6 +20,7 @@
 > ### 📦 Complete Jio OpenWrt Ecosystem Suite
 > • 📖 **Master Architecture Handbook:** [unlock-jio-router](https://github.com/marufagul/unlock-jio-router) *(Why OpenWrt has no internet out-of-the-box & protocol deep dive)*
 > • 🚀 **5G WAN & Wi-Fi 6 Engine:** [jio-airfiber-openwrt-5g-wan](https://github.com/marufagul/jio-airfiber-openwrt-5g-wan) *(This Repo - 2.5G Wire-Speed, 464XLAT & HE160 Wi-Fi)*  
+> • 📊 **Router Telemetry Dashboard:** [jiospidown](https://github.com/marufagul/jiospidown) *(Optional live devices, 464XLAT/WED status, Wi-Fi 6 health, DoT & 30-day history UI on port 9080)*  
 > • 📞 **Home Landline Voice Gateway:** [openwrt-jiofiber-voice-lan](https://github.com/marufagul/openwrt-jiofiber-voice-lan) *(Free landline calls over Wi-Fi via JioJoin & SIP)*  
 > • 🌍 **Global Cloud Asterisk PBX:** [jiofiber-asterisk-global-pbx](https://github.com/marufagul/jiofiber-asterisk-global-pbx) *(Zero roaming landline calling on your phone worldwide)*
 
@@ -186,6 +187,24 @@ Because 5G radio links utilize GTP-U packet encapsulation, standard 1500-byte pa
 
 ---
 
+## 📊 Optional Router Dashboard (JioSpidown)
+
+Want a clean browser dashboard on top of your 5G WAN & Wi-Fi 6 setup without digging through raw LuCI pages or SSH logs? You can optionally install **[JioSpidown](https://github.com/marufagul/jiospidown)** directly on your router (`http://192.168.1.1:9080`):
+
+- **Live 5G WAN & Offload Telemetry:** Monitors `wan.1015`, `464XLAT` (`clat`), IPv6-PD, WED offload status, and real-time throughput per device.
+- **Wi-Fi 6 Radio, Channel & Room Health:** Shows per-client MIMO (`1x1`/`2x2`), airtime usage, an on-demand Wi-Fi channel scanner, and a room-by-room coverage test from your phone or laptop.
+- **Encrypted DNS & Ad Blocking:** One-click `stubby` DNS-over-TLS (DoT) preset switcher alongside a lightweight `dnsmasq` domain blocker.
+- **30-Day History & USB/Service Visibility:** Stores up to 30 days of device/domain insights and world destination maps on USB storage, with built-in screenshot redaction (`Hide sensitive`).
+
+**Direct 1-Line Install on OpenWrt (SSH into `192.168.1.1`):**
+
+```sh
+wget -qO- https://raw.githubusercontent.com/marufagul/jiospidown/dist/install.sh | sh
+```
+
+[![JioSpidown Dashboard Preview](https://raw.githubusercontent.com/marufagul/jiospidown/main/docs/screens/hero.png)](https://github.com/marufagul/jiospidown)
+
+> For full features, manual `.ipk` packages, and configuration details, see the **[jiospidown repository](https://github.com/marufagul/jiospidown)**.
 
 ---
 
